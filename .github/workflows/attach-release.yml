@@ -1,0 +1,23 @@
+name: Attach HAP to Release
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  attach:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Upload HAP asset to v2.3.4 release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release upload v2.3.4 "releases/自由阅读_v2.3.4_unsigned.hap" --clobber \
+            --repo "${GITHUB_REPOSITORY}"
+          gh release view v2.3.4 --repo "${GITHUB_REPOSITORY}"
