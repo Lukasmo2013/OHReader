@@ -1,0 +1,18 @@
+<svg font-family="Noto Sans CJK SC, Droid Sans Fallback, sans-serif" viewBox="0 0 190 340" xmlns="http://www.w3.org/2000/svg">
+        <rect width="190" height="340" fill="#f6f1e5"/>
+        <rect x="14" y="40" width="162" height="7" rx="3.5" fill="#c9bfa8"/>
+        <rect x="14" y="55" width="150" height="7" rx="3.5" fill="#d3cbb6"/>
+        <rect x="14" y="70" width="158" height="7" rx="3.5" fill="#d3cbb6"/>
+        <rect x="14" y="85" width="120" height="7" rx="3.5" fill="#d3cbb6"/>
+        <rect x="14" y="108" width="162" height="7" rx="3.5" fill="#c9bfa8"/>
+        <rect x="14" y="123" width="146" height="7" rx="3.5" fill="#d3cbb6"/>
+        <rect x="14" y="138" width="156" height="7" rx="3.5" fill="#d3cbb6"/>
+        <rect x="10" y="196" width="170" height="128" rx="16" fill="rgba(255,255,255,.92)" stroke="#e0d8c4"/>
+        <rect x="24" y="212" width="52" height="20" rx="10" fill="#2f6b4f"/><text font-family="Noto Sans CJK SC" x="50" y="226" font-size="9" fill="#fff" text-anchor="middle">米黄</text>
+        <rect x="82" y="212" width="52" height="20" rx="10" fill="none" stroke="#c9c2b0"/><text font-family="Noto Sans CJK SC" x="108" y="226" font-size="9" fill="#5b6b62" text-anchor="middle">护眼绿</text>
+        <text font-family="Noto Sans CJK SC" x="24" y="256" font-size="9" fill="#5b6b62">行距</text>
+        <rect x="60" y="248" width="26" height="14" rx="7" fill="#e8e2d2"/><rect x="90" y="248" width="26" height="14" rx="7" fill="#2f6b4f"/><rect x="120" y="248" width="26" height="14" rx="7" fill="#e8e2d2"/>
+        <text font-family="Noto Sans CJK SC" x="24" y="282" font-size="9" fill="#5b6b62">翻页</text>
+        <rect x="60" y="274" width="26" height="14" rx="7" fill="#2f6b4f"/><rect x="90" y="274" width="26" height="14" rx="7" fill="#e8e2d2"/><rect x="120" y="274" width="26" height="14" rx="7" fill="#e8e2d2"/>
+        <rect x="24" y="300" width="142" height="14" rx="7" fill="#eef0ea"/><text font-family="Noto Sans CJK SC" x="95" y="311" font-size="9" fill="#2f6b4f" text-anchor="middle">目录</text>
+      </svg>

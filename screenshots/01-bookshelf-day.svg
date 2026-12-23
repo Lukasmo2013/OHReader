@@ -1,0 +1,24 @@
+<svg font-family="Noto Sans CJK SC, Droid Sans Fallback, sans-serif" viewBox="0 0 190 340" xmlns="http://www.w3.org/2000/svg">
+        <rect width="190" height="340" fill="#eef4f0"/>
+        <rect x="0" y="0" width="190" height="26" fill="#eef4f0"/>
+        <text font-family="Noto Sans CJK SC" x="14" y="18" font-size="10" fill="#1f2a24" font-weight="bold">书架</text>
+        <circle cx="172" cy="13" r="8" fill="#ffffff" stroke="#d8d3c6"/>
+        <rect x="12" y="38" width="78" height="112" rx="10" fill="#ffffff" stroke="#e4e0d6"/>
+        <rect x="100" y="38" width="78" height="112" rx="10" fill="#ffffff" stroke="#e4e0d6"/>
+        <rect x="20" y="46" width="62" height="66" rx="5" fill="#3f8a66"/>
+        <rect x="108" y="46" width="62" height="66" rx="5" fill="#b98a2f"/>
+        <rect x="20" y="120" width="52" height="6" rx="3" fill="#c9d2cb"/>
+        <rect x="108" y="120" width="48" height="6" rx="3" fill="#c9d2cb"/>
+        <rect x="20" y="131" width="38" height="5" rx="2.5" fill="#dde3dd"/>
+        <rect x="108" y="131" width="34" height="5" rx="2.5" fill="#dde3dd"/>
+        <rect x="12" y="160" width="78" height="112" rx="10" fill="#ffffff" stroke="#e4e0d6"/>
+        <rect x="100" y="160" width="78" height="112" rx="10" fill="#ffffff" stroke="#e4e0d6"/>
+        <rect x="20" y="168" width="62" height="66" rx="5" fill="#4f6f8f"/>
+        <rect x="108" y="168" width="62" height="66" rx="5" fill="#8f5f6f"/>
+        <rect x="20" y="242" width="52" height="6" rx="3" fill="#c9d2cb"/>
+        <rect x="108" y="242" width="44" height="6" rx="3" fill="#c9d2cb"/>
+        <rect x="0" y="290" width="190" height="50" rx="0" fill="rgba(255,255,255,.86)"/>
+        <line x1="0" y1="290" x2="190" y2="290" stroke="#e4e0d6"/>
+        <circle cx="48" cy="312" r="11" fill="#2f6b4f"/><circle cx="95" cy="312" r="11" fill="#ffffff" stroke="#d8d3c6"/><circle cx="142" cy="312" r="11" fill="#ffffff" stroke="#d8d3c6"/>
+        <rect x="70" y="332" width="50" height="4" rx="2" fill="#1f2a24" opacity=".55"/>
+      </svg>
