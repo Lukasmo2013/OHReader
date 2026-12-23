@@ -1,0 +1,10 @@
+{
+  "src": [
+    "pages/Index",
+    "pages/SearchPage",
+    "pages/BookDetailPage",
+    "pages/ReaderPage",
+    "pages/DocViewerPage",
+    "pages/MyPage"
+  ]
+}

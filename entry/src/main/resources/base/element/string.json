@@ -1,0 +1,24 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "自由阅读"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "自由阅读"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "自由阅读"
+    },
+    {
+      "name": "perm_internet_reason",
+      "value": "用于从书源网站搜索和抓取书籍内容"
+    },
+    {
+      "name": "app_name",
+      "value": "自由阅读"
+    }
+  ]
+}

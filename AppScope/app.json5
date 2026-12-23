@@ -1,0 +1,10 @@
+{
+  "app": {
+    "bundleName": "com.example.harmonyreader",
+    "vendor": "example",
+    "versionCode": 2001035,
+    "versionName": "2.3.4",
+    "icon": "$media:app_icon",
+    "label": "$string:app_name"
+  }
+}

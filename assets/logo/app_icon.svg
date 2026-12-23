@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <!-- 背景:淡深空灰渐变(v2.2.1 再提亮一档，更清透) -->
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6E7684"/>
+      <stop offset="0.5" stop-color="#5C6472"/>
+      <stop offset="1" stop-color="#454C58"/>
+    </linearGradient>
+    <!-- 背景左上柔光(轻盈微光) -->
+    <radialGradient id="bgGlow" cx="0.28" cy="0.22" r="0.75">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.26"/>
+      <stop offset="0.5" stop-color="#AEB7C2" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#3A404A" stop-opacity="0"/>
+    </radialGradient>
+    <!-- 玻璃面板高光描边(深空灰底用亮银描边更精致) -->
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.60"/>
+      <stop offset="0.45" stop-color="#8B929C" stop-opacity="0.35"/>
+      <stop offset="0.62" stop-color="#767D88" stop-opacity="0.40"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.50"/>
+    </linearGradient>
+    <!-- 左页面:暖象牙白 -->
+    <linearGradient id="pageL" x1="0" y1="0" x2="1" y2="0.6">
+      <stop offset="0" stop-color="#F7F2E3"/>
+      <stop offset="0.6" stop-color="#EAE3CE"/>
+      <stop offset="1" stop-color="#CFC6AC"/>
+    </linearGradient>
+    <!-- 右页面:玻璃冷调微透 -->
+    <linearGradient id="pageR" x1="1" y1="0" x2="0" y2="0.6">
+      <stop offset="0" stop-color="#F2EFE6"/>
+      <stop offset="0.55" stop-color="#DFE3E0"/>
+      <stop offset="1" stop-color="#BFC9CB"/>
+    </linearGradient>
+    <!-- 书脊柱面高光 -->
+    <linearGradient id="spine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#C9C0A6"/>
+      <stop offset="0.42" stop-color="#FBF7EA"/>
+      <stop offset="1" stop-color="#B9B19A"/>
+    </linearGradient>
+    <!-- 封面:蓝宝石玻璃 -->
+    <linearGradient id="cover" x1="0" y1="0" x2="0.7" y2="1">
+      <stop offset="0" stop-color="#4E93FF"/>
+      <stop offset="0.5" stop-color="#1F6FEB"/>
+      <stop offset="1" stop-color="#0B3E86"/>
+    </linearGradient>
+    <!-- 封面玻璃反光条 -->
+    <linearGradient id="coverShine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#BFD9FF" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <!-- 金色书签缎带 -->
+    <linearGradient id="ribbon" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8F6B24"/>
+      <stop offset="0.35" stop-color="#E9CC82"/>
+      <stop offset="0.6" stop-color="#D9B45F"/>
+      <stop offset="1" stop-color="#8A6722"/>
+    </linearGradient>
+    <!-- 地面倒影渐隐 -->
+    <linearGradient id="reflectFade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="blurS" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+    <filter id="blurM" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <filter id="blurL" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="34"/>
+    </filter>
+  </defs>
+
+  <!-- ===== 背景 ===== -->
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <rect width="1024" height="1024" fill="url(#bgGlow)"/>
+  <!-- 液态玻璃描边(贴近画布边缘,桌面圆形/方圆形遮罩下仍可见) -->
+  <rect x="24" y="24" width="976" height="976" rx="216" fill="none" stroke="url(#rim)" stroke-width="6"/>
+  <!-- 书后柔光晕,增强立体悬浮感(淡底用柔和暗晕) -->
+  <ellipse cx="512" cy="540" rx="300" ry="220" fill="#1B1F26" opacity="0.34" filter="url(#blurL)"/>
+  <!-- 顶部环境光斑(冷月光) -->
+  <ellipse cx="330" cy="180" rx="230" ry="110" fill="#FFFFFF" opacity="0.10" filter="url(#blurL)"/>
+  <ellipse cx="700" cy="880" rx="200" ry="90" fill="#000000" opacity="0.22" filter="url(#blurL)"/>
+
+  <!-- ===== 书本 ===== -->
+  <g>
+    <!-- 投影(轻盈托底) -->
+    <ellipse cx="512" cy="778" rx="270" ry="46" fill="#000000" opacity="0.34" filter="url(#blurM)"/>
+    <!-- 接触暗核 -->
+    <ellipse cx="512" cy="770" rx="170" ry="20" fill="#000000" opacity="0.30" filter="url(#blurS)"/>
+
+    <!-- 封面 V 型底座(蓝宝石玻璃) -->
+    <path d="M512 742 L226 654 C214 650 208 640 210 628 L214 604 L512 690 L810 604 L814 628 C816 640 810 650 798 654 Z" fill="url(#cover)"/>
+    <!-- 封面顶部玻璃反光 -->
+    <path d="M512 698 L246 618 L250 604 L512 682 L774 604 L778 618 Z" fill="url(#coverShine)" opacity="0.8"/>
+    <!-- 封面底部棱线高光 -->
+    <path d="M512 740 L232 654" stroke="#9CC2FF" stroke-width="4" stroke-linecap="round" opacity="0.5" fill="none"/>
+    <path d="M512 740 L792 654" stroke="#9CC2FF" stroke-width="4" stroke-linecap="round" opacity="0.5" fill="none"/>
+
+    <!-- 页缘堆叠(左) -->
+    <path d="M498 678 C400 660 300 622 236 592 L236 578 C300 608 402 648 498 664 Z" fill="#CFC7AF"/>
+    <path d="M498 664 C402 646 302 608 240 580" stroke="#FFFDF4" stroke-width="3" fill="none" opacity="0.85"/>
+    <!-- 页缘堆叠(右) -->
+    <path d="M526 678 C624 660 724 622 788 592 L788 578 C724 608 622 648 526 664 Z" fill="#C4CCCE"/>
+    <path d="M526 664 C622 646 722 608 784 580" stroke="#F4F8F8" stroke-width="3" fill="none" opacity="0.85"/>
+
+    <!-- 左页(外缘微翘) -->
+    <path d="M498 662 C398 644 296 606 234 576 C228 516 236 428 258 352 C338 384 432 420 498 432 Z" fill="url(#pageL)"/>
+    <!-- 左页表面阴影渐变(靠书脊处) -->
+    <path d="M498 662 C460 655 430 646 404 636 L404 410 C436 420 468 428 498 432 Z" fill="#B7AE92" opacity="0.35"/>
+    <!-- 左页文字细线 -->
+    <g stroke="#8E866E" stroke-width="5" stroke-linecap="round" opacity="0.42" fill="none">
+      <path d="M300 452 C360 476 420 494 466 502"/>
+      <path d="M292 502 C356 528 418 546 466 554"/>
+      <path d="M284 552 C350 580 414 598 466 606"/>
+    </g>
+
+    <!-- 右页 -->
+    <path d="M526 662 C626 644 728 606 790 576 C796 516 788 428 766 352 C686 384 592 420 526 432 Z" fill="url(#pageR)"/>
+    <!-- 右页靠书脊阴影 -->
+    <path d="M526 662 C564 655 594 646 620 636 L620 410 C588 420 556 428 526 432 Z" fill="#98A2A4" opacity="0.38"/>
+    <!-- 右页玻璃冷反光 -->
+    <path d="M640 402 C700 384 744 368 762 360 C780 428 786 500 782 560 C740 578 688 596 640 608 Z" fill="#DCEBFF" opacity="0.28"/>
+    <!-- 右页文字细线 -->
+    <g stroke="#6E7A7C" stroke-width="5" stroke-linecap="round" opacity="0.4" fill="none">
+      <path d="M724 452 C664 476 604 494 558 502"/>
+      <path d="M732 502 C668 528 606 546 558 554"/>
+      <path d="M740 552 C674 580 610 598 558 606"/>
+    </g>
+
+    <!-- 书脊柱面 -->
+    <path d="M498 432 C498 432 505 424 512 424 C519 424 526 432 526 432 L526 662 C526 662 519 670 512 670 C505 670 498 662 498 662 Z" fill="url(#spine)"/>
+    <path d="M512 424 L512 670" stroke="#FFFFFF" stroke-width="3" opacity="0.75" fill="none"/>
+
+    <!-- 页面顶部边缘高光(环境光) -->
+    <path d="M258 352 C338 384 432 420 498 432" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity="0.8" fill="none"/>
+    <path d="M766 352 C686 384 592 420 526 432" stroke="#EAF3FF" stroke-width="6" stroke-linecap="round" opacity="0.75" fill="none"/>
+
+    <!-- 金色书签缎带 -->
+    <path d="M536 436 C548 500 556 570 560 648 L548 620 L536 652 C532 574 526 502 518 438 Z" fill="url(#ribbon)"/>
+    <path d="M528 440 C536 504 542 568 545 630" stroke="#FFF3D0" stroke-width="3" opacity="0.65" fill="none"/>
+
+    <!-- 书顶轮廓冷光(rim light) -->
+    <path d="M258 350 C338 382 430 418 496 430" stroke="#9CC2FF" stroke-width="3" opacity="0.55" fill="none" filter="url(#blurS)"/>
+    <path d="M766 350 C686 382 594 418 528 430" stroke="#9CC2FF" stroke-width="3" opacity="0.55" fill="none" filter="url(#blurS)"/>
+  </g>
+
+  <!-- ===== 地面镜面倒影(简化渐隐层) ===== -->
+  <path d="M512 800 L300 748 C288 744 284 736 288 728 L512 780 L736 728 C740 736 736 744 724 748 Z" fill="#C8CDD6" opacity="0.10" filter="url(#blurM)"/>
+  <ellipse cx="512" cy="822" rx="200" ry="26" fill="#000000" opacity="0.20" filter="url(#blurL)"/>
+
+  <!-- ===== 前景氛围光点(星尘) ===== -->
+  <circle cx="760" cy="248" r="7" fill="#FFFFFF" opacity="0.30" filter="url(#blurS)"/>
+  <circle cx="252" cy="286" r="5" fill="#D8DDE4" opacity="0.28" filter="url(#blurS)"/>
+  <circle cx="828" cy="420" r="4" fill="#C3C9D2" opacity="0.24" filter="url(#blurS)"/>
+  <!-- 左上玻璃镜面斜光条 -->
+  <path d="M120 60 C260 30 420 34 520 60 C380 90 240 120 160 160 C130 130 120 96 120 60 Z" fill="#FFFFFF" opacity="0.14" filter="url(#blurM)"/>
+</svg>
