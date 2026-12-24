@@ -83,7 +83,7 @@ Android → HarmonyOS 的关键替换对照：
 ## 界面展示与安装包
 
 - 界面展示图（书架日间 / 文档阅读菜单 Dock / 我的夜间 / Word 夜览）：见 `screenshots/`（PNG + SVG）
-- 最新安装包：`releases/自由阅读_v2.3.4_unsigned.hap`（未签名）
+- 最新安装包：`releases/OHReader_v2.3.4_unsigned.hap`（未签名）
 
 ## 导入运行
 
