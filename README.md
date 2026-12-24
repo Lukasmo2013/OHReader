@@ -1,4 +1,4 @@
-# HarmonyReader「自由阅读」 — 参考开源「阅读」(Legado) 移植的鸿蒙阅读应用
+# OHReader「自由阅读」
 
 > 当前版本 **v2.3.4** · HarmonyOS 7 / API 26 · ArkTS Stage 模型 · 零第三方依赖 · © 2026 流浪公子
 
