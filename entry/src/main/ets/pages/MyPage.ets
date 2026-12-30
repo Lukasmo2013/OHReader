@@ -57,7 +57,7 @@ struct MyPage {
   @State nightMode: boolean = Settings.getInstance().get().nightMode;
   @State bgColor: string = Settings.getInstance().get().bgColor;
   @State books: Book[] = [];
-  @State version: string = '2.3.4';
+  @State version: string = '2.4.0';
   @State globalBgMode: string = Settings.getInstance().get().globalBgMode;
   @State globalBgImage: string = Settings.getInstance().get().globalBgImage;
   // 翻译管理：开关 + 目标语言

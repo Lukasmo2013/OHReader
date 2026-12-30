@@ -22,6 +22,7 @@ import { importPdfFromUri, importDocxFromUri, importDocFromUri, importXlsxFromUr
 import { BOOK_TYPE_PDF_IMG } from '../model/Book';
 import { swipeToNextTab, swipeToPrevTab, resetNavDirection, tabEnterDx, tabExitDx } from '../common/TabNav';
 import { TabDockBar } from '../components/TabDockBar';
+import { LibraryTab } from '../components/LibraryTab';
 import { applyThemeSystemBar } from '../common/SystemBar';
 
 const DOMAIN = 0x0000;
@@ -72,7 +73,7 @@ struct SearchPage {
   @State keyword: string = '';
   @State searching: boolean = false;
   @State groups: SearchResultGroup[] = [];
-  @State tab: number = 0;              // 0 搜索结果 / 1 书源 / 2 本地书籍
+  @State tab: number = 0;              // 0 搜索结果 / 1 书源 / 2 本地书籍 / 3 图书馆
   @State sources: BookSource[] = [];
   @State sourceCount: number = 0;
   // 书源管理半模态面板：可用性检测进度与结果
@@ -454,6 +455,7 @@ struct SearchPage {
       this.segmentItem('搜索结果', 0)
       this.segmentItem('书源', 1)
       this.segmentItem('本地书籍', 2)
+      this.segmentItem('图书馆', 3)
     }
     .width('94%')
     .padding(4)
@@ -1012,7 +1014,8 @@ struct SearchPage {
       this.glassBackground()
 
       Column() {
-        // 顶部玻璃搜索 Dock（状态栏下方）
+        // 顶部玻璃搜索 Dock（状态栏下方；图书馆标签自带搜索框，故隐藏）
+        if (this.tab !== 3) {
         Row() {
           Search({ value: this.keyword, placeholder: '书名 / 作者' })
             .layoutWeight(1)
@@ -1036,6 +1039,7 @@ struct SearchPage {
         .borderRadius(Theme.R_DOCK)
         .border({ width: 1, color: this.p().glassStroke })
         .shadow(Theme.glassShadowOf(this.p()))
+        }
 
         // 分段标签（自适应均分）
         this.segmentTabs()
@@ -1050,8 +1054,10 @@ struct SearchPage {
           this.resultTab()
         } else if (this.tab === 1) {
           this.sourceTab()
-        } else {
+        } else if (this.tab === 2) {
           this.importTab()
+        } else {
+          LibraryTab({ nightMode: this.nightMode })
         }
       }
       .width('100%').height('100%')

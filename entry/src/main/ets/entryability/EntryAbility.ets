@@ -3,6 +3,7 @@ import { hilog } from '@kit.PerformanceAnalysisKit';
 import { window } from '@kit.ArkUI';
 import { DbHelper } from '../common/DbHelper';
 import { Settings } from '../common/Settings';
+import { LibraryStore } from '../library/LibraryStore';
 
 const DOMAIN = 0x0000;
 
@@ -12,6 +13,7 @@ export default class EntryAbility extends UIAbility {
     // 初始化数据库与设置（异步，页面通过 whenReady() 等待）
     DbHelper.getInstance().init(this.context);
     Settings.getInstance().init(this.context);
+    LibraryStore.getInstance().init(this.context);
   }
 
   onDestroy(): void {
