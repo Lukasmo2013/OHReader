@@ -14,7 +14,8 @@ export class LibraryAccount {
   id: string = '';           // 唯一标识
   name: string = '';         // 显示名
   email: string = '';        // 账号/邮箱（鉴权用户名）
-  token: string = '';        // 访问令牌 / API Key / 密码（仅本地保存）
+  password: string = '';     // 密码（Basic 鉴权用，仅本地保存）
+  token: string = '';        // 访问令牌 / API Key（优先于密码，仅本地保存）
   sourceUrl: string = '';    // 绑定的书源地址（空=通用）
   active: boolean = false;   // 当前启用
 }

@@ -35,6 +35,7 @@ export struct LibraryTab {
   @State downloads: LibraryDownloadTask[] = [];
   @State newAccName: string = '';
   @State newAccEmail: string = '';
+  @State newAccPassword: string = '';
   @State newAccToken: string = '';
   @State newSrcName: string = '';
   @State newSrcUrl: string = '';
@@ -132,10 +133,15 @@ export struct LibraryTab {
       promptAction.showToast({ message: '请填写账号名称' });
       return;
     }
+    if (!this.newAccEmail.trim()) {
+      promptAction.showToast({ message: '请填写账号 / 邮箱' });
+      return;
+    }
     const acc = new LibraryAccount();
     acc.id = `${Date.now()}`;
     acc.name = this.newAccName.trim();
     acc.email = this.newAccEmail.trim();
+    acc.password = this.newAccPassword;
     acc.token = this.newAccToken.trim();
     acc.active = this.accounts.length === 0;
     const list = [...this.accounts, acc];
@@ -147,7 +153,9 @@ export struct LibraryTab {
     }
     this.newAccName = '';
     this.newAccEmail = '';
+    this.newAccPassword = '';
     this.newAccToken = '';
+    this.showAccountSheet = false;
     promptAction.showToast({ message: '账号已保存（仅存本机）' });
   }
 
@@ -230,7 +238,7 @@ export struct LibraryTab {
   @Builder
   accountSheet() {
     Column() {
-      this.sectionTitle('在线书城账号（仅存本机，用于需要鉴权的自定义书源）')
+      this.sectionTitle('登录账号（仅存本机，用于需要鉴权的自定义书源）')
       if (this.accounts.length > 0) {
         ForEach(this.accounts, (acc: LibraryAccount) => {
           Row() {
@@ -262,11 +270,12 @@ export struct LibraryTab {
         Text('暂无账号；公开书源免登录即可搜索下载')
           .fontSize(12).fontColor(this.p().sub).margin({ bottom: 8 })
       }
-      this.sectionTitle('添加账号')
+      this.sectionTitle('账号登录')
       this.field('账号名称', this.newAccName, (v: string): void => { this.newAccName = v; })
-      this.field('邮箱 / 用户名（可选）', this.newAccEmail, (v: string): void => { this.newAccEmail = v; })
-      this.field('令牌 / API Key（可选）', this.newAccToken, (v: string): void => { this.newAccToken = v; }, true)
-      this.primaryBtn('保存账号', !this.newAccName.trim(), (): void => {
+      this.field('邮箱 / 用户名', this.newAccEmail, (v: string): void => { this.newAccEmail = v; })
+      this.field('密码', this.newAccPassword, (v: string): void => { this.newAccPassword = v; }, true)
+      this.field('令牌 / API Key（可选，优先于密码）', this.newAccToken, (v: string): void => { this.newAccToken = v; }, true)
+      this.primaryBtn('登录', !this.newAccName.trim() || !this.newAccEmail.trim(), (): void => {
         this.addAccount();
       })
       Blank()
@@ -442,6 +451,11 @@ export struct LibraryTab {
       .borderRadius(Theme.R_DOCK)
       .border({ width: 1, color: this.p().glassStroke })
       .shadow(Theme.glassShadowOf(this.p()))
+      // 同一组件只能挂一个 bindSheet，否则后者覆盖前者：书源面板挂搜索行
+      .bindSheet($$this.showSourceSheet, this.sourceSheet(), {
+        height: 560, preferType: SheetType.BOTTOM,
+        backgroundColor: this.p().sheetBg, title: { title: '书城书源' }
+      })
 
       // 功能入口：账号 / 书源 / 下载队列
       Row({ space: 8 }) {
@@ -461,6 +475,11 @@ export struct LibraryTab {
           .borderRadius(Theme.R_CHIP).border({ width: 1, color: this.p().glassStroke })
           .onClick(() => { /* 下载状态在下方实时展示 */ })
       }.width('94%').margin({ top: 10 })
+      // 账号登录面板挂功能入口行
+      .bindSheet($$this.showAccountSheet, this.accountSheet(), {
+        height: 560, preferType: SheetType.BOTTOM,
+        backgroundColor: this.p().sheetBg, title: { title: '登录账号' }
+      })
 
       // 下载任务列表（有任务时显示）
       if (this.downloads.length > 0) {
@@ -524,14 +543,7 @@ export struct LibraryTab {
     }
     .width('100%').height('100%')
     .padding({ bottom: 96 })
-    .bindSheet($$this.showAccountSheet, this.accountSheet(), {
-      height: 480, preferType: SheetType.BOTTOM,
-      backgroundColor: this.p().sheetBg, title: { title: '书城账号' }
-    })
-    .bindSheet($$this.showSourceSheet, this.sourceSheet(), {
-      height: 560, preferType: SheetType.BOTTOM,
-      backgroundColor: this.p().sheetBg, title: { title: '书城书源' }
-    })
+    // 格式选择面板挂根容器
     .bindSheet($$this.showFormatSheet, this.formatSheet(), {
       height: 320, preferType: SheetType.BOTTOM,
       backgroundColor: this.p().sheetBg, title: { title: '选择格式' }

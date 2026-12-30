@@ -1,6 +1,6 @@
 # OHReader「自由阅读」
 
-> 当前版本 **v2.4.0** · HarmonyOS 7 / API 26 · ArkTS Stage 模型 · 零第三方依赖 · © 2026 流浪公子
+> 当前版本 **v2.4.1** · HarmonyOS 7 / API 26 · ArkTS Stage 模型 · 零第三方依赖 · © 2026 流浪公子
 
 一个基于 **HarmonyOS ArkTS (Stage 模型)** 的免费开源阅读 App，核心思路与数据结构移植自 Android 知名开源项目
 [gedoor/legado（阅读3.0）](https://github.com/gedoor/legado)：书源 JSON 机制、书源规则引擎、章节缓存、
@@ -69,7 +69,7 @@ Android → HarmonyOS 的关键替换对照：
 
 - **液体玻璃材质**：半透填充 + `backdropBlur(30~40)` 背景模糊 + 1vp 高光描边 + 大半径柔和投影；页面底层为三色渐变 + 失焦光斑（`Circle().blur(60)`），营造玻璃折射氛围
 - **圆角 Dock 栏**：书架底部胶囊 Dock（搜索/书源/导入/夜间）、详情页底部操作 Dock（加书架/开始阅读）、阅读器顶部悬浮 Dock（返回/书名/章节）与底部悬浮 Dock（目录/进度/设置），统一 26vp 胶囊圆角
-- **Dock 栏升级（v2.4.0）**：参考 books-public 的悬浮胶囊风格——3 项主导航（书架/搜索/我的），激活项渐变高亮胶囊 + 发光投影 + 缩放，自绘矢量图标，底部液态玻璃底座（`dockBg` 半透明 + 背景模糊 + 高光描边）
+- **Dock 栏升级（v2.4.1）**：参考 books-public 的悬浮胶囊风格——3 项主导航（书架/搜索/我的），激活项渐变高亮胶囊 + 发光投影 + 缩放，自绘矢量图标，底部液态玻璃底座（`dockBg` 半透明 + 背景模糊 + 高光描边）
 - **玻璃卡片**：书架封面卡、搜索分组卡、书源列表行、导入引导卡均为同一玻璃卡片材质，圆角 20vp
 - **夜间模式**：全局联动——Dock、卡片、遮罩、正文均切换到深色玻璃调色板（`Theme.dark()`）
 
@@ -86,7 +86,7 @@ Android → HarmonyOS 的关键替换对照：
 ## 界面展示与安装包
 
 - 界面展示图（书架日间 / 文档阅读菜单 Dock / 我的夜间 / Word 夜览）：见 `screenshots/`（PNG + SVG）
-- 最新安装包：`releases/OHReader_v2.4.0_unsigned.hap`（未签名）
+- 最新安装包：`releases/OHReader_v2.4.1_unsigned.hap`（未签名）
 
 ## 导入运行
 

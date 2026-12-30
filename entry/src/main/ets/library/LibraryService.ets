@@ -124,10 +124,14 @@ function mergeAuthHeader(src: LibrarySource, accounts: LibraryAccount[], activeI
     }
   }
   const acc = accounts.find((a: LibraryAccount): boolean => a.id === activeId);
-  if (acc && acc.token) {
-    if (!base['Authorization']) {
+  if (acc && !base['Authorization']) {
+    if (acc.token) {
       base['Authorization'] = acc.token.startsWith('Bearer ') || acc.token.startsWith('Basic ') ?
         acc.token : `Bearer ${acc.token}`;
+    } else if (acc.email && acc.password) {
+      // 账号 + 密码：HTTP Basic 鉴权
+      const enc = new util.Base64Helper().encodeToStringSync(new util.TextEncoder().encodeInto(acc.email + ':' + acc.password));
+      base['Authorization'] = `Basic ${enc}`;
     }
   }
   return Object.keys(base).length > 0 ? JSON.stringify(base) : '';
